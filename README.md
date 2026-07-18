@@ -12,22 +12,24 @@ generate a fresh one before doing anything below.
 
 ## 1. Web app → Vercel
 
+The Next.js app now lives at the **repo root** (not in a `web/` subfolder) —
+this avoids the #1 mistake people hit: Vercel building the wrong directory
+and failing with "No Next.js version detected."
+
 ```
-cd web
 npm install
 ```
 
 Deploy:
 1. Push this repo to GitHub.
-2. Import it in Vercel (vercel.com → New Project → pick the repo → set
-   **Root Directory** to `web`).
-3. In Vercel → Project Settings → Environment Variables, add:
+2. Import it in Vercel (vercel.com → New Project → pick the repo).
+3. **Leave Root Directory as `./`** (this is now correct since the app is at the root).
+4. In Vercel → Project Settings → Environment Variables, add:
    - `NVIDIA_API_KEY` = your new key (never commit this — it's already in `.gitignore` via `.env.local`)
-4. Deploy. You'll get a URL like `https://jagx-yourname.vercel.app`.
+5. Deploy. You'll get a URL like `https://jagx-yourname.vercel.app`.
 
 Test locally first if you want:
 ```
-cd web
 cp .env.example .env.local   # paste your real key into .env.local
 npm run dev
 ```
@@ -71,7 +73,8 @@ familiar name.
 ## Project structure
 
 ```
-web/                Next.js app (Vercel) — chat UI + /api/chat proxy
+app/                 Next.js pages/routes (Vercel — repo root)
+lib/                 Shared config (model mapping)
 mobile/              Expo/React Native app — native Android chat client
 .github/workflows/   CI that builds the APK on push
 ```
